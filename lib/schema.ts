@@ -5,10 +5,13 @@ import { z } from "zod";
  * rate confirmations are messy, and "I couldn't find it" (null) is far
  * more useful to a dispatcher than a confident guess.
  */
-export const StopSchema = z.object({
-  location: z.string().nullable(),
-  date: z.string().nullable(),
-});
+/** Missing keys are treated like null, so a model that omits a field doesn't fail validation. */
+const nStr = z.string().nullable().default(null);
+const nNum = z.number().nonnegative().nullable().default(null);
+
+export const StopSchema = z
+  .object({ location: nStr, date: nStr })
+  .default({ location: null, date: null });
 
 export const AiFlagSchema = z.object({
   severity: z.enum(["high", "medium", "low"]),
@@ -16,23 +19,26 @@ export const AiFlagSchema = z.object({
 });
 
 export const LoadExtractionSchema = z.object({
-  broker: z.string().nullable(),
-  loadNumber: z.string().nullable(),
+  broker: nStr,
+  loadNumber: nStr,
   pickup: StopSchema,
   delivery: StopSchema,
-  equipment: z.string().nullable(),
-  temperature: z.string().nullable(),
-  weightLbs: z.number().nonnegative().nullable(),
-  rateUsd: z.number().nonnegative().nullable(),
-  loadedMiles: z.number().nonnegative().nullable(),
-  deadheadMiles: z.number().nonnegative().nullable(),
-  detention: z.string().nullable(),
-  lumper: z.string().nullable(),
-  paymentTerms: z.string().nullable(),
-  aiFlags: z.array(AiFlagSchema).max(8),
+  equipment: nStr,
+  temperature: nStr,
+  weightLbs: nNum,
+  rateUsd: nNum,
+  loadedMiles: nNum,
+  deadheadMiles: nNum,
+  detention: nStr,
+  lumper: nStr,
+  paymentTerms: nStr,
+  aiFlags: z
+    .array(AiFlagSchema)
+    .default([])
+    .transform((flags) => flags.slice(0, 5)),
 });
 
-export type LoadExtraction = z.infer<typeof LoadExtractionSchema>;
+export type LoadExtraction = z.output<typeof LoadExtractionSchema>;
 export type Severity = z.infer<typeof AiFlagSchema>["severity"];
 
 export interface Flag {

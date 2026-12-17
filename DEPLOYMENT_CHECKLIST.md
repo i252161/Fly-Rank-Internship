@@ -4,7 +4,7 @@
 > Items marked **[ ]** must be done or checked by the developer on the live deployment before signing off.
 
 **Release:** v1.0.0  **Date:** ____________  **Commit:** `________`  
-**Production URL:** https://________________.vercel.app  
+**Production URL:** https://fly-rank-internship-seven.vercel.app  
 **Host:** Vercel (Next.js preset), production branch `main`
 
 ---
@@ -19,18 +19,18 @@
 ## 2. Secrets & Config
 - [x] `.env*.local` and `.env` are in `.gitignore`
 - [x] `.env.example` is committed with empty values
-- [x] The API key is read only in server code (`lib/analyze.ts`), with no `NEXT_PUBLIC_` prefix
+- [x] API keys are read only in server code (`lib/analyze.ts`, `lib/gemini.ts`), with no `NEXT_PUBLIC_` prefix. The Gemini key is sent in a header, not the URL
 - [x] The API returns "not configured" without exposing key details (tested: `tests/api-route.test.ts`)
-- [ ] `ANTHROPIC_API_KEY` is set in Vercel → Settings → Environment Variables (Production)
+- [ ] `GEMINI_API_KEY` (free) **or** `ANTHROPIC_API_KEY` with credits is set in Vercel → Settings → Environment Variables (Production), followed by a Redeploy
 - [ ] `MOCK_AI` is **not** set in Production
 - [ ] `git log -p | grep -i "sk-ant"` returns nothing
 
 ## 3. Testing
-- [x] `npm test`: 43/43 passing
+- [x] `npm test`: 53/53 passing
 - [x] Coverage ≥ 50% (actual: 96% statements, 98% lines), enforced by a threshold in `vitest.config.mts`
 - [x] Happy-path integration test (paste → check → result, focus on heading)
 - [ ] Manual smoke test on the **production URL**:
-  - [ ] Sample load → result card shows real Claude output (model name in the footer is not "mock")
+  - [ ] Sample load → result card shows real AI output (the model name under the card is `gemini-…` or `claude-…`, not "mock")
   - [ ] Empty submit → inline error
   - [ ] A real broker email from my own inbox → sensible fields
   - [ ] Works on a real phone
@@ -46,7 +46,7 @@
 ## 5. Performance
 - [x] Lighthouse mobile (localhost): Perf 99 · A11y 100 · BP 100 · SEO 100
 - [x] Lighthouse desktop (localhost): 100 · 100 · 100 · 100
-- [ ] Lighthouse mobile re-run on the live URL (target ≥ 90), with the README table updated
+- [x] Lighthouse mobile on the live URL via PageSpeed Insights: 100 · 100 · 100 · 100 (2026-12-17)
 
 ## 6. Error Handling & Resilience
 - [x] Input validated on client and server (30–8,000 chars)
@@ -58,12 +58,12 @@
 
 ## 7. Monitoring
 - [ ] I know where errors show: Vercel → Project → Logs (search `[analyze]`)
-- [ ] A monthly spend limit is set in the Anthropic Console → Limits
+- [ ] I know where to see API usage: Google AI Studio (or the Anthropic Console, with a spend limit set)
 - [ ] (Optional) Vercel Analytics enabled
 
 ## 8. Documentation
 - [x] README covers setup, architecture, AI integration, testing, audits, error states and limitations
-- [ ] Live URL added to the top of the README
+- [x] Live URL added to the top of the README
 - [ ] Fresh-clone test: `git clone` → `npm install` → `npm run dev:mock` works in under 5 minutes
 
 ---
@@ -85,11 +85,11 @@ git push origin main      # Vercel redeploys automatically
 ```
 
 **C. API key leaked or abused**
-1. Anthropic Console → API Keys → **Disable** the key
+1. Google AI Studio (or the Anthropic Console) → API Keys → **delete or disable** the key
 2. Create a new key, then update it in Vercel → Environment Variables
 3. Vercel → Deployments → **Redeploy** (env changes need a redeploy)
 
-**D. Claude is down or out of credits.** No rollback is needed. The app already shows "The AI service is having trouble…" and keeps the user's text. Check the status page at status.anthropic.com and the billing page.
+**D. AI provider down, out of credits, or over the free-tier limit.** No rollback is needed. The app already shows "The AI service is having trouble…" or "Too many requests…" and keeps the user's text. The fix is to switch providers: add the other provider's key in Vercel, set `AI_PROVIDER`, and Redeploy. This actually happened at launch: the Anthropic account had $0 credits and the live API returned 502, so I added Gemini (free tier) as a second provider.
 
 **Last known-good deployment:** `________________`
 

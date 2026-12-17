@@ -3,33 +3,34 @@
       Coverage enabled with v8
 
 
- Test Files  5 passed (5)
-      Tests  43 passed (43)
-   Start at  23:19:14
-   Duration  3.64s (environment 42%, tests 34%, setup 10%, import 9%, worker 4%, transform 2%)
+ Test Files  6 passed (6)
+      Tests  53 passed (53)
+   Start at  23:45:16
+   Duration  4.71s (environment 44%, tests 27%, import 12%, setup 10%, worker 4%, transform 3%)
 
-    Isolate  5 workers spawned · ~328ms startup each (spawn + environment, per file)
-             at least ~1.31s faster with isolate: false — reuses workers across files instead of one per file
+    Isolate  6 workers spawned · ~370ms startup each (spawn + environment, per file)
+             at least ~1.85s faster with isolate: false — reuses workers across files instead of one per file
 
  % Coverage report from v8
 ------------------|---------|----------|---------|---------|-------------------
 File              | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
 ------------------|---------|----------|---------|---------|-------------------
-All files         |   96.13 |    86.29 |   95.91 |   97.61 |                   
+All files         |   95.83 |    86.86 |   91.52 |   98.06 |                   
  app/api/analyze  |      90 |       75 |     100 |   89.47 |                   
   route.ts        |      90 |       75 |     100 |   89.47 | 41-42             
  components       |   94.44 |     76.4 |      95 |   98.46 |                   
   LoadForm.tsx    |   93.54 |    86.36 |     100 |     100 | 24,55,65          
   LoadLensApp.tsx |     100 |    94.73 |     100 |     100 | 32                
   LoadResult.tsx  |   88.88 |    59.52 |   85.71 |   93.75 | 37                
- lib              |   97.87 |    96.87 |   96.29 |   98.41 |                   
-  analyze.ts      |   97.95 |    94.11 |     100 |   97.77 | 45                
+ lib              |   96.93 |    94.81 |   89.18 |   98.85 |                   
+  analyze.ts      |   98.38 |    94.64 |     100 |   98.18 | 89                
   client.ts       |   90.47 |       95 |      75 |   94.73 | 18                
+  gemini.ts       |   91.42 |    82.35 |      40 |     100 | 58,103            
 ------------------|---------|----------|---------|---------|-------------------
 
 =============================== Coverage summary ===============================
-Statements   : 96.13% ( 224/233 )
-Branches     : 86.29% ( 170/197 )
-Functions    : 95.91% ( 47/49 )
-Lines        : 97.61% ( 205/210 )
+Statements   : 95.83% ( 276/288 )
+Branches     : 86.86% ( 205/236 )
+Functions    : 91.52% ( 54/59 )
+Lines        : 98.06% ( 253/258 )
 ================================================================================

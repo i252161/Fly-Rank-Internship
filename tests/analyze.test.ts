@@ -39,7 +39,7 @@ describe("analyzeLoad", () => {
   });
 
   it("gives up with BAD_OUTPUT after two malformed responses", async () => {
-    const client = clientReturning({ nope: true });
+    const client = clientReturning({ rateUsd: "lots" });
     await expect(analyzeLoad("text", { client })).rejects.toMatchObject({ code: "BAD_OUTPUT", status: 502 });
     expect(client.calls).toBe(2);
   });

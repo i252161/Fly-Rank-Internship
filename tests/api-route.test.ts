@@ -48,6 +48,7 @@ describe("POST /api/analyze", () => {
   it("returns 503 MISSING_KEY (not a crash) when no API key is set", async () => {
     vi.stubEnv("MOCK_AI", "");
     vi.stubEnv("ANTHROPIC_API_KEY", "");
+    vi.stubEnv("GEMINI_API_KEY", "");
     const res = await post({ text: LOAD_TEXT });
     expect(res.status).toBe(503);
     const json = await res.json();

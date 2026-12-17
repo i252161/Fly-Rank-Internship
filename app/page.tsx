@@ -24,7 +24,7 @@ export default function Home() {
       <footer className="site-footer">
         <div className="container">
           <p>
-            Built by Muhammad Subhan Zahid · FlyRank Frontend Internship capstone · AI by Claude. Don&apos;t paste
+            Built by Muhammad Subhan Zahid · FlyRank Frontend Internship capstone · AI by Google Gemini or Anthropic Claude. Don&apos;t paste
             anything you wouldn&apos;t send to a third-party service.
           </p>
         </div>
